@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block auth_content %}
+<div class="login-page">
+  <div class="login-art">
+    <div class="art-brand">S<span>·</span> <b>Library Desk</b></div>
+    <div class="art-copy"><span class="eyebrow">A SCHOOL LIBRARY, IN GOOD ORDER</span><h1>Every book has a story.<br><em>Every reader, a place.</em></h1><p>A thoughtful, simple workspace for the people who keep a school library running.</p></div>
+    <div class="book-stack"><div class="book b1"></div><div class="book b2"></div><div class="book b3"></div><div class="book b4"></div><div class="plant">✳</div></div>
+    <div class="art-foot">Organised shelves. Happier readers. <span>01 / 04</span></div>
+  </div>
+  <div class="login-panel"><div class="login-box">
+    <div class="login-kicker">LIBRARIAN ACCESS</div><h2>Welcome back.</h2><p class="muted">Sign in to manage your school’s library.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+    <form method="post" class="form-stack"><label>Username<input name="username" placeholder="Enter your username" required></label><label>Password<input type="password" name="password" placeholder="Enter your password" required></label><button class="btn primary full" type="submit">Sign in to workspace <span>→</span></button></form>
+    <div class="demo-note"><b>Demo access</b><span>librarian&nbsp; / &nbsp;library123</span></div>
+    <small class="login-legal">Designed for school library teams · Demo environment</small>
+  </div></div>
+</div>
+{% endblock %}

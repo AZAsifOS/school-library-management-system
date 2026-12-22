@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}School Library Desk{% endblock %} · SLD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% if session.get('logged_in') %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-mark">S<span>·</span></span>
+      <span><strong>Library Desk</strong><small>School library system</small></span>
+    </a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav">
+      <a class="{{ 'active' if request.endpoint=='dashboard' else '' }}" href="{{ url_for('dashboard') }}"><span class="nav-icon">⌂</span> Overview</a>
+      <a class="{{ 'active' if request.endpoint=='books' else '' }}" href="{{ url_for('books') }}"><span class="nav-icon">▤</span> Book catalogue</a>
+      <a class="{{ 'active' if request.endpoint=='students' else '' }}" href="{{ url_for('students') }}"><span class="nav-icon">♙</span> Students</a>
+      <a class="{{ 'active' if request.endpoint=='circulation' else '' }}" href="{{ url_for('circulation') }}"><span class="nav-icon">⇄</span> Circulation</a>
+      <a class="{{ 'active' if request.endpoint=='reports' else '' }}" href="{{ url_for('reports') }}"><span class="nav-icon">▥</span> Reports</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">✦</div><strong>Keep the shelves moving.</strong><p>Track every loan, return and reader in one calm workspace.</p></div>
+      <a class="logout" href="{{ url_for('logout') }}">↗ Sign out</a>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand">S· <strong>Library Desk</strong></div>
+      <div class="breadcrumb">School Library <span>/</span> {% block crumb %}Overview{% endblock %}</div>
+      <div class="top-user"><span class="avatar">LA</span><span><b>Library Admin</b><small>Administrator</small></span></div>
+    </header>
+    <section class="page-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="flash-stack">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}<button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+    <footer class="footer">School Library Desk <span>•</span> A little order for a lot of stories.</footer>
+  </main>
+</div>
+{% else %}
+{% block auth_content %}{% endblock %}
+{% endif %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
